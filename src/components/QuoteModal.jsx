@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { X, Send, Sparkles, CheckCircle2, Phone, MapPin, Building2, MessageCircle, Mail, Loader2 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { COMPANY_INFO } from '../data/solarData';
+import { adminLeads } from '../admin/adminStore';
 
 export default function QuoteModal({ isOpen, onClose, preselectedCapacity = '' }) {
   if (!isOpen) return null;
@@ -69,13 +70,20 @@ export default function QuoteModal({ isOpen, onClose, preselectedCapacity = '' }
       origin: { y: 0.6 }
     });
 
-    // 4. Save to localStorage for safety
+    // 4. Save to Admin Leads CRM
     try {
-      const existing = JSON.parse(localStorage.getItem('horizon_survey_leads') || '[]');
-      existing.push({ ...formData, timestamp: new Date().toISOString() });
-      localStorage.setItem('horizon_survey_leads', JSON.stringify(existing));
+      adminLeads.save({
+        name: formData.name,
+        phone: formData.phone,
+        location: formData.location || 'Kannur, Kerala',
+        bill: formData.bimonthlyBill,
+        system: formData.capacity,
+        notes: formData.notes || `Property: ${formData.propertyType}`,
+        source: 'Free Assessment Modal',
+        status: 'New',
+      });
     } catch (err) {
-      console.log(err);
+      console.log('CRM save note:', err);
     }
 
     setIsSubmitting(false);

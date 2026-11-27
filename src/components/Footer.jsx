@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, MessageCircle, ShieldAlert } from 'lucide-react';
+import { MapPin, Phone, Mail, MessageCircle, ShieldAlert, Lock } from 'lucide-react';
 import { COMPANY_INFO, FEATURE_FLAGS } from '../data/solarData';
 import { IMAGE_ASSETS } from '../data/imageAssets';
 
@@ -240,6 +240,15 @@ export default function Footer() {
             <a href="#contact" className="hover:text-slate-300 transition-colors">Terms & Consultation</a>
             <span className="text-slate-700">|</span>
             <a href="#disclaimer" className="hover:text-slate-300 transition-colors">Subsidy Policy</a>
+            <span className="text-slate-700">|</span>
+            <a
+              href="#admin"
+              className="hover:text-teal-400 text-slate-500 transition-colors inline-flex items-center gap-1"
+              title="Horizon Solar Staff & Admin Login"
+            >
+              <Lock className="w-3 h-3 text-slate-500" />
+              <span>Admin Portal</span>
+            </a>
           </div>
         </div>
 

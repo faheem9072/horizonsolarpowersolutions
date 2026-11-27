@@ -3,6 +3,7 @@ import { Send, CheckCircle2, Loader2, MessageCircle, Phone, Mail, MapPin, Extern
 import confetti from 'canvas-confetti';
 import { COMPANY_INFO } from '../data/solarData';
 import { IMAGE_ASSETS } from '../data/imageAssets';
+import { adminLeads } from '../admin/adminStore';
 
 export default function ContactMapSection() {
   const [formData, setFormData] = useState({
@@ -55,7 +56,23 @@ export default function ContactMapSection() {
     // 2. Open WhatsApp for instant response
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${text}`, '_blank');
 
-    // 3. Celebrate & show success
+    // 3. Save to Admin Leads CRM
+    try {
+      adminLeads.save({
+        name: formData.name,
+        phone: formData.phone,
+        location: formData.city || 'Kannur, Kerala',
+        bill: 'General Contact Inquiry',
+        system: 'Rooftop Solar Consultation',
+        notes: formData.message || (formData.email ? `Email: ${formData.email}` : ''),
+        source: 'Contact Us Section Form',
+        status: 'New',
+      });
+    } catch (err) {
+      console.log('CRM save note:', err);
+    }
+
+    // 4. Celebrate & show success
     confetti({ particleCount: 70, spread: 60, origin: { y: 0.7 } });
     setIsSubmitting(false);
     setSubmitted(true);

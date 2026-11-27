@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Star, Quote, ThumbsUp, MessageSquare } from 'lucide-react';
-import { TESTIMONIALS } from '../data/solarData';
+import { adminTestimonials } from '../admin/adminStore';
 
 /**
  * Testimonials Section ("What Our Customers Say")
- * [PLACEHOLDER - All customer reviews below are sample placeholders to illustrate layout.
- * Replace with verified client reviews, genuine customer names, and photos prior to production rollout.]
+ * Reads live reviews from adminStore so reviews added via Admin CMS render dynamically.
  */
 export default function TestimonialsSection() {
+  const [testimonials, setTestimonials] = useState(() => adminTestimonials.getAll());
+
+  useEffect(() => {
+    const handleCmsUpdate = () => setTestimonials(adminTestimonials.getAll());
+    window.addEventListener('horizon_cms_update', handleCmsUpdate);
+    return () => window.removeEventListener('horizon_cms_update', handleCmsUpdate);
+  }, []);
   return (
     <section id="testimonials" className="py-20 lg:py-24 bg-white relative border-t border-slate-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -29,9 +35,9 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        {/* 3 Testimonials Cards */}
+        {/* Testimonials Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          {TESTIMONIALS.map((t, idx) => (
+          {testimonials.map((t, idx) => (
             <div
               key={idx}
               className="bg-slate-50 hover:bg-emerald-50/30 rounded-3xl p-7 border border-slate-200 hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between shadow-xs hover:shadow-md"

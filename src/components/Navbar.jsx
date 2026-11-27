@@ -1,17 +1,25 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
 import { IMAGE_ASSETS } from '../data/imageAssets';
-import { COMPANY_INFO, FEATURE_FLAGS } from '../data/solarData';
+import { COMPANY_INFO } from '../data/solarData';
+import { adminProjects } from '../admin/adminStore';
 
 export default function Navbar({ onOpenQuoteModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showProjects, setShowProjects] = useState(() => adminProjects.getShowFlag());
+
+  useEffect(() => {
+    const handleCmsUpdate = () => setShowProjects(adminProjects.getShowFlag());
+    window.addEventListener('horizon_cms_update', handleCmsUpdate);
+    return () => window.removeEventListener('horizon_cms_update', handleCmsUpdate);
+  }, []);
 
   const navLinks = [
     { name: 'HOME', href: '#' },
     { name: 'ABOUT', href: '#about' },
     { name: 'SERVICES', href: '#services' },
     { name: 'PACKAGES', href: '#packages' },
-    ...(FEATURE_FLAGS.SHOW_PROJECTS ? [{ name: 'PROJECTS', href: '#projects' }] : []),
+    ...(showProjects ? [{ name: 'PROJECTS', href: '#projects' }] : []),
     { name: 'CALCULATOR', href: '#calculator' },
     { name: 'FAQS', href: '#faq' },
     { name: 'CONTACT', href: '#contact' },

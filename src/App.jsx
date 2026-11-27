@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StatsStrip from './components/StatsStrip';
@@ -14,10 +14,44 @@ import Footer from './components/Footer';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import StickyMobileCall from './components/StickyMobileCall';
 import QuoteModal from './components/QuoteModal';
-import { FEATURE_FLAGS } from './data/solarData';
+import AdminDashboard from './admin/AdminDashboard';
+import { adminProjects, adminTestimonials } from './admin/adminStore';
 
 export default function App() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
+  const [isAdminRoute, setIsAdminRoute] = useState(
+    () => window.location.pathname.startsWith('/admin') || window.location.hash === '#admin'
+  );
+  const [showProjects, setShowProjects] = useState(() => adminProjects.getShowFlag());
+  const [showTestimonials, setShowTestimonials] = useState(() => adminTestimonials.getShowFlag());
+
+  useEffect(() => {
+    const handleRoute = () => {
+      setIsAdminRoute(window.location.pathname.startsWith('/admin') || window.location.hash === '#admin');
+    };
+    const handleCmsUpdate = () => {
+      setShowProjects(adminProjects.getShowFlag());
+      setShowTestimonials(adminTestimonials.getShowFlag());
+    };
+
+    window.addEventListener('popstate', handleRoute);
+    window.addEventListener('hashchange', handleRoute);
+    window.addEventListener('horizon_cms_update', handleCmsUpdate);
+    return () => {
+      window.removeEventListener('popstate', handleRoute);
+      window.removeEventListener('hashchange', handleRoute);
+      window.removeEventListener('horizon_cms_update', handleCmsUpdate);
+    };
+  }, []);
+
+  const handleExitAdmin = () => {
+    if (window.location.hash === '#admin') {
+      window.location.hash = '';
+    } else {
+      window.history.pushState(null, '', '/');
+    }
+    setIsAdminRoute(false);
+  };
 
   const handleOpenQuoteModal = () => {
     setIsQuoteModalOpen(true);
@@ -26,6 +60,10 @@ export default function App() {
   const handleCloseQuoteModal = () => {
     setIsQuoteModalOpen(false);
   };
+
+  if (isAdminRoute) {
+    return <AdminDashboard onExit={handleExitAdmin} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 antialiased selection:bg-teal-700 selection:text-white font-['Plus_Jakarta_Sans',sans-serif] overflow-x-hidden">
@@ -48,16 +86,16 @@ export default function App() {
       {/* 7. Popular Solar Packages (2kW, 3kW, 5kW) with WhatsApp Quote Action */}
       <ProjectsSection onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* 8. Our Projects & Installed Systems Gallery (Hidden when SHOW_PROJECTS=false) */}
-      {FEATURE_FLAGS.SHOW_PROJECTS && (
+      {/* 8. Our Projects & Installed Systems Gallery (Hidden when showProjects=false) */}
+      {showProjects && (
         <ProjectsGallerySection onOpenQuoteModal={handleOpenQuoteModal} />
       )}
 
       {/* 9. Interactive Solar Savings & Subsidy Calculator */}
       <SolarCalculator onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* 10. What Our Customers Say Testimonials (Hidden when SHOW_TESTIMONIALS=false) */}
-      {FEATURE_FLAGS.SHOW_TESTIMONIALS && (
+      {/* 10. What Our Customers Say Testimonials (Hidden when showTestimonials=false) */}
+      {showTestimonials && (
         <TestimonialsSection />
       )}
 

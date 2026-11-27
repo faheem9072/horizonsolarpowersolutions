@@ -1,14 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { MapPin, Zap, ArrowRight, MessageCircle } from 'lucide-react';
 import { IMAGE_ASSETS } from '../data/imageAssets';
 import { COMPANY_INFO } from '../data/solarData';
+import { adminProjects } from '../admin/adminStore';
 
 /**
  * Our Projects / Installed Systems Gallery Section
- * [PLACEHOLDER - All project listings below are sample placeholders to showcase design layout. 
- * Replace with client's actual completed site installations, photos, and client names before launch.]
+ * Reads live projects from adminStore so projects added via Admin CMS render dynamically.
  */
 export default function ProjectsGallerySection({ onOpenQuoteModal }) {
+  const [projects, setProjects] = useState(() => adminProjects.getAll());
+
+  useEffect(() => {
+    const handleCmsUpdate = () => setProjects(adminProjects.getAll());
+    window.addEventListener('horizon_cms_update', handleCmsUpdate);
+    return () => window.removeEventListener('horizon_cms_update', handleCmsUpdate);
+  }, []);
+
   const handleProjectInquiry = (title, location) => {
     const text = `Hi Horizon Solar Mayyil, I saw the ${title} in ${location} on your website. I would like to get a similar solar quote for my property.`;
     window.open(`https://wa.me/${COMPANY_INFO.whatsapp}?text=${encodeURIComponent(text)}`, '_blank');
@@ -32,9 +40,9 @@ export default function ProjectsGallerySection({ onOpenQuoteModal }) {
           </p>
         </div>
 
-        {/* Gallery Grid (4 Cards) */}
+        {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {IMAGE_ASSETS.projectsGallery.map((proj) => (
+          {projects.map((proj) => (
             <div
               key={proj.id}
               className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"

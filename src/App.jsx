@@ -86,10 +86,8 @@ export default function App() {
       {/* 7. Popular Solar Packages (2kW, 3kW, 5kW) with WhatsApp Quote Action */}
       <ProjectsSection onOpenQuoteModal={handleOpenQuoteModal} />
 
-      {/* 8. Our Projects & Installed Systems Gallery (Hidden when showProjects=false) */}
-      {showProjects && (
-        <ProjectsGallerySection onOpenQuoteModal={handleOpenQuoteModal} />
-      )}
+      {/* 8. Our Projects & Installed Systems Gallery */}
+      <ProjectsGallerySection onOpenQuoteModal={handleOpenQuoteModal} />
 
       {/* 9. Interactive Solar Savings & Subsidy Calculator */}
       <SolarCalculator onOpenQuoteModal={handleOpenQuoteModal} />

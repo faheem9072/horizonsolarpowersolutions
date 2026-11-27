@@ -194,20 +194,6 @@ export const adminLeads = {
 
 // --- PROJECTS & GALLERY CMS ---
 export const adminProjects = {
-  getShowFlag() {
-    const saved = localStorage.getItem(STORAGE_KEYS.SHOW_PROJECTS);
-    if (saved !== null) {
-      return saved === 'true';
-    }
-    return FEATURE_FLAGS.SHOW_PROJECTS;
-  },
-
-  setShowFlag(val) {
-    localStorage.setItem(STORAGE_KEYS.SHOW_PROJECTS, String(val));
-    // Dispatch storage event so live UI updates without page reload
-    window.dispatchEvent(new Event('horizon_cms_update'));
-  },
-
   getAll() {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);

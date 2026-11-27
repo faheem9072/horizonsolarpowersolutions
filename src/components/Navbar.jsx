@@ -6,20 +6,13 @@ import { adminProjects } from '../admin/adminStore';
 
 export default function Navbar({ onOpenQuoteModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showProjects, setShowProjects] = useState(() => adminProjects.getShowFlag());
-
-  useEffect(() => {
-    const handleCmsUpdate = () => setShowProjects(adminProjects.getShowFlag());
-    window.addEventListener('horizon_cms_update', handleCmsUpdate);
-    return () => window.removeEventListener('horizon_cms_update', handleCmsUpdate);
-  }, []);
 
   const navLinks = [
     { name: 'HOME', href: '#' },
     { name: 'ABOUT', href: '#about' },
     { name: 'SERVICES', href: '#services' },
     { name: 'PACKAGES', href: '#packages' },
-    ...(showProjects ? [{ name: 'PROJECTS', href: '#projects' }] : []),
+    { name: 'PROJECTS', href: '#projects' },
     { name: 'CALCULATOR', href: '#calculator' },
     { name: 'FAQS', href: '#faq' },
     { name: 'CONTACT', href: '#contact' },

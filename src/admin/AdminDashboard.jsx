@@ -481,30 +481,19 @@ export default function AdminDashboard({ onExit }) {
               </div>
             </div>
 
-            {/* Projects Live Status */}
-            <div className="p-4 rounded-2xl bg-slate-850/80 border border-slate-800 flex items-center justify-between">
+            {/* Completed Projects Count */}
+            <div className="p-4 rounded-2xl bg-slate-850/80 border border-slate-800 flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-teal-950/80 border border-teal-500/30 flex items-center justify-center shrink-0">
+                <ImageIcon className="w-5 h-5 text-teal-400" />
+              </div>
               <div>
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-                  Projects Gallery
+                <span className="text-2xl font-black text-white leading-tight block">
+                  {projectsList.length}
                 </span>
-                <span className={`text-xs font-black uppercase mt-1 inline-flex items-center gap-1.5 ${
-                  showProjects ? 'text-emerald-400' : 'text-slate-400'
-                }`}>
-                  <span className={`w-2 h-2 rounded-full ${showProjects ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
-                  {showProjects ? 'LIVE ON SITE' : 'HIDDEN (Startup)'}
+                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                  Solar Projects
                 </span>
               </div>
-              <button
-                onClick={handleToggleProjects}
-                className="cursor-pointer"
-                title={showProjects ? 'Hide projects from website' : 'Show projects on website'}
-              >
-                {showProjects ? (
-                  <ToggleRight className="w-8 h-8 text-emerald-400" />
-                ) : (
-                  <ToggleLeft className="w-8 h-8 text-slate-600" />
-                )}
-              </button>
             </div>
 
           </div>
@@ -776,46 +765,24 @@ export default function AdminDashboard({ onExit }) {
         {activeTab === 'projects' && (
           <div className="space-y-6">
             
-            {/* Visibility Toggle Banner */}
+            {/* Projects Management Header */}
             <div className="bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="text-base font-black text-white uppercase tracking-tight">
-                    Website Gallery Visibility
-                  </h3>
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
-                    showProjects ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-slate-800 text-slate-400'
-                  }`}>
-                    {showProjects ? 'Currently Visible' : 'Currently Hidden'}
-                  </span>
-                </div>
+                <h3 className="text-base font-black text-white uppercase tracking-tight">
+                  Completed Solar Projects
+                </h3>
                 <p className="text-xs text-slate-400 mt-1 max-w-xl">
-                  {showProjects
-                    ? 'The "Our Projects & Installations" gallery is live on your public homepage.'
-                    : 'Projects are currently hidden on the website so your startup appears clean until real installation photos are added.'}
+                  Add your completed rooftop solar plant installations. Upload site photos, set locations and capacity to show in the website portfolio.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3">
-                <button
-                  onClick={handleToggleProjects}
-                  className={`px-4 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2 ${
-                    showProjects
-                      ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-500 text-white'
-                  }`}
-                >
-                  {showProjects ? 'Hide From Website' : 'Publish Gallery to Website'}
-                </button>
-
-                <button
-                  onClick={() => setIsAddProjectModalOpen(true)}
-                  className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="w-4 h-4" />
-                  <span>Add Project</span>
-                </button>
-              </div>
+              <button
+                onClick={() => setIsAddProjectModalOpen(true)}
+                className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-black uppercase tracking-wider transition-all flex items-center gap-2 shadow-md cursor-pointer shrink-0"
+              >
+                <Plus className="w-4 h-4" />
+                <span>+ Add New Project</span>
+              </button>
             </div>
 
             {/* Project Cards Grid */}

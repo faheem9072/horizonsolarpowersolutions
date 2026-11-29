@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, MessageCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { Menu, X, ArrowRight, MessageCircle, Lock } from 'lucide-react';
 import { IMAGE_ASSETS } from '../data/imageAssets';
 import { COMPANY_INFO } from '../data/solarData';
-import { adminProjects } from '../admin/adminStore';
 
 export default function Navbar({ onOpenQuoteModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -123,6 +122,17 @@ export default function Navbar({ onOpenQuoteModal }) {
               <span>GET FREE QUOTE NOW</span>
               <ArrowRight className="w-4 h-4" />
             </button>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-center">
+            <a
+              href="#admin"
+              onClick={() => setMobileMenuOpen(false)}
+              className="text-xs font-bold text-slate-500 hover:text-teal-800 flex items-center gap-1.5 py-1.5"
+            >
+              <Lock className="w-3.5 h-3.5 text-slate-400" />
+              <span>Staff / Admin Portal</span>
+            </a>
           </div>
         </div>
       )}

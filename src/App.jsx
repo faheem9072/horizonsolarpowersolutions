@@ -15,22 +15,31 @@ import WhatsAppWidget from './components/WhatsAppWidget';
 import StickyMobileCall from './components/StickyMobileCall';
 import QuoteModal from './components/QuoteModal';
 import AdminDashboard from './admin/AdminDashboard';
-import { adminProjects, adminTestimonials } from './admin/adminStore';
+import { adminTestimonials } from './admin/adminStore';
+
+const checkIsAdmin = () => {
+  if (typeof window === 'undefined') return false;
+  const path = (window.location.pathname || '').toLowerCase();
+  const hash = (window.location.hash || '').toLowerCase();
+  const search = (window.location.search || '').toLowerCase();
+  return (
+    path === '/admin' ||
+    path.startsWith('/admin') ||
+    hash.includes('admin') ||
+    search.includes('admin')
+  );
+};
 
 export default function App() {
   const [isQuoteModalOpen, setIsQuoteModalOpen] = useState(false);
-  const [isAdminRoute, setIsAdminRoute] = useState(
-    () => window.location.pathname.startsWith('/admin') || window.location.hash === '#admin'
-  );
-  const [showProjects, setShowProjects] = useState(() => adminProjects.getShowFlag());
+  const [isAdminRoute, setIsAdminRoute] = useState(checkIsAdmin);
   const [showTestimonials, setShowTestimonials] = useState(() => adminTestimonials.getShowFlag());
 
   useEffect(() => {
     const handleRoute = () => {
-      setIsAdminRoute(window.location.pathname.startsWith('/admin') || window.location.hash === '#admin');
+      setIsAdminRoute(checkIsAdmin());
     };
     const handleCmsUpdate = () => {
-      setShowProjects(adminProjects.getShowFlag());
       setShowTestimonials(adminTestimonials.getShowFlag());
     };
 
@@ -45,9 +54,13 @@ export default function App() {
   }, []);
 
   const handleExitAdmin = () => {
-    if (window.location.hash === '#admin') {
+    if (window.location.hash.toLowerCase().includes('admin')) {
       window.location.hash = '';
-    } else {
+    }
+    if (
+      window.location.pathname.toLowerCase().includes('admin') ||
+      window.location.search.toLowerCase().includes('admin')
+    ) {
       window.history.pushState(null, '', '/');
     }
     setIsAdminRoute(false);

@@ -194,6 +194,14 @@ export const adminLeads = {
 
 // --- PROJECTS & GALLERY CMS ---
 export const adminProjects = {
+  getShowFlag() {
+    return true;
+  },
+
+  setShowFlag(val) {
+    return true;
+  },
+
   getAll() {
     try {
       const saved = localStorage.getItem(STORAGE_KEYS.PROJECTS);

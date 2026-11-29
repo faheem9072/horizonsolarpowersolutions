@@ -36,7 +36,6 @@ export default function AdminDashboard({ onExit }) {
   });
 
   // Projects CMS state
-  const [showProjects, setShowProjects] = useState(adminProjects.getShowFlag());
   const [projectsList, setProjectsList] = useState(adminProjects.getAll());
   const [isAddProjectModalOpen, setIsAddProjectModalOpen] = useState(false);
   const [newProjectForm, setNewProjectForm] = useState({
@@ -70,7 +69,6 @@ export default function AdminDashboard({ onExit }) {
     if (isAuthenticated) {
       setLeads(adminLeads.getAll());
       setProjectsList(adminProjects.getAll());
-      setShowProjects(adminProjects.getShowFlag());
       setTestimonialsList(adminTestimonials.getAll());
       setShowTestimonials(adminTestimonials.getShowFlag());
       setSettings(adminSettings.getAll());
@@ -151,13 +149,6 @@ export default function AdminDashboard({ onExit }) {
       notes: '',
       status: 'New',
     });
-  };
-
-  // Toggle Project visibility on public site
-  const handleToggleProjects = () => {
-    const nextVal = !showProjects;
-    setShowProjects(nextVal);
-    adminProjects.setShowFlag(nextVal);
   };
 
   // Add New Project
@@ -263,12 +254,12 @@ export default function AdminDashboard({ onExit }) {
   // -------------------------------------------------------------
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 selection:bg-teal-700 selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
+      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4 sm:p-6 py-8 overflow-y-auto selection:bg-teal-700 selection:text-white font-['Plus_Jakarta_Sans',sans-serif]">
         
         {/* Subtle background glow */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="relative w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div className="relative w-full max-w-sm sm:max-w-md my-auto bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl">
           
           {/* Logo Header */}
           <div className="text-center mb-6">
@@ -310,7 +301,7 @@ export default function AdminDashboard({ onExit }) {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="admin"
-                className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-slate-500"
+                className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-slate-500"
               />
             </div>
 
@@ -325,7 +316,7 @@ export default function AdminDashboard({ onExit }) {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter admin password or PIN"
-                  className="w-full px-4 py-3 pr-11 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-slate-500"
+                  className="w-full px-4 py-3 pr-11 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-slate-500"
                 />
                 <button
                   type="button"

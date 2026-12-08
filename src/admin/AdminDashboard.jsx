@@ -307,7 +307,7 @@ export default function AdminDashboard({ onExit }) {
 
             <div>
               <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">
-                Password / PIN
+                Password
               </label>
               <div className="relative">
                 <input
@@ -315,7 +315,8 @@ export default function AdminDashboard({ onExit }) {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter admin password or PIN"
+                  placeholder="Enter password"
+                  autoComplete="off"
                   className="w-full px-4 py-3 pr-11 rounded-xl bg-slate-800 border border-slate-700 text-white text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 placeholder-slate-500"
                 />
                 <button
@@ -338,17 +339,8 @@ export default function AdminDashboard({ onExit }) {
             </button>
           </form>
 
-          {/* Password Hint Card */}
-          <div className="mt-5 pt-4 border-t border-slate-800 text-center">
-            <p className="text-[11px] text-slate-400">
-              Default password: <code className="bg-slate-800 text-teal-300 px-1.5 py-0.5 rounded font-mono font-bold">horizon@mayyil2026</code>
-              <br />
-              or backup PIN: <code className="bg-slate-800 text-teal-300 px-1.5 py-0.5 rounded font-mono font-bold">99471</code>
-            </p>
-          </div>
-
           {/* Back to Website */}
-          <div className="mt-4 text-center">
+          <div className="mt-6 pt-4 border-t border-slate-800 text-center">
             <button
               type="button"
               onClick={onExit}

@@ -81,7 +81,7 @@ export const adminAuth = {
       localStorage.setItem(STORAGE_KEYS.AUTH, 'true');
       return { success: true };
     }
-    return { success: false, message: 'Invalid Username or Password. (Hint: password is horizon@mayyil2026 or PIN 99471)' };
+    return { success: false, message: 'Invalid Username or Password. Please check your credentials and try again.' };
   },
 
   logout() {
